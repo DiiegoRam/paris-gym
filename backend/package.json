@@ -6,7 +6,8 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "crear-admin": "node scripts/crearAdmin.js",
-    "test": "jest"
+    "test": "jest",
+    "cambiar-password": "node scripts/cambiarPassword.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
