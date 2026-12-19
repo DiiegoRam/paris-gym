@@ -13,11 +13,13 @@ export default function Reportes() {
   const [resumen, setResumen] = useState(null);
   const [ing, setIng] = useState(null);
   const [asi, setAsi] = useState(null);
+  const [ven, setVen] = useState(null);
 
   const cargar = () => {
     const params = { desde, hasta };
     api.get('/reportes/ingresos', { params }).then(r => setIng(r.data));
     api.get('/reportes/asistencias', { params }).then(r => setAsi(r.data));
+    api.get('/reportes/ventas', { params }).then(r => setVen(r.data));
   };
   useEffect(() => { api.get('/reportes/resumen').then(r => setResumen(r.data)); cargar(); }, []);
 
@@ -29,6 +31,8 @@ export default function Reportes() {
           <div className="card"><small>Membresías vigentes</small><b>{resumen.membresias_vigentes}</b></div>
           <div className="card"><small>Ingresos del mes</small><b>{pesos(resumen.ingresos_mes)}</b></div>
           <div className="card"><small>Asistencias del mes</small><b>{resumen.asistencias_mes}</b></div>
+          <div className="card"><small>Venta de productos del mes</small><b>{pesos(resumen.ventas_mes)}</b></div>
+          <div className="card"><small>Productos con pocas piezas</small><b>{resumen.productos_bajo_stock}</b></div>
         </div>
       )}
 
@@ -54,6 +58,27 @@ export default function Reportes() {
             <h3>Por método de pago</h3>
             <table><thead><tr><th>Método</th><th>Pagos</th><th>Total</th></tr></thead>
               <tbody>{ing.porMetodo.map(m => <tr key={m.metodo}><td>{m.metodo}</td><td>{m.pagos}</td><td>{pesos(m.total)}</td></tr>)}</tbody></table>
+          </div>
+        </div>
+      </>)}
+
+      {ven && (<>
+        <div className="card">
+          <h3>Venta de productos por día · Total: {pesos(ven.total)}</h3>
+          <GraficaBarras datos={ven.porDia} x="fecha" y="total" formato={pesos} etiquetaX={diaMes} />
+        </div>
+        <div className="dos-col">
+          <div className="card">
+            <h3>Productos más vendidos</h3>
+            <table><thead><tr><th>Producto</th><th>Piezas</th><th>Total</th></tr></thead>
+              <tbody>{ven.porProducto.map(p => <tr key={p.nombre}><td>{p.nombre}</td><td>{p.piezas}</td><td>{pesos(p.total)}</td></tr>)}
+                {ven.porProducto.length === 0 && <tr><td colSpan="3" className="vacio">Sin ventas en el periodo</td></tr>}</tbody></table>
+          </div>
+          <div className="card">
+            <h3>Ventas por método de pago</h3>
+            <table><thead><tr><th>Método</th><th>Ventas</th><th>Total</th></tr></thead>
+              <tbody>{ven.porMetodo.map(m => <tr key={m.metodo}><td>{m.metodo}</td><td>{m.ventas}</td><td>{pesos(m.total)}</td></tr>)}
+                {ven.porMetodo.length === 0 && <tr><td colSpan="3" className="vacio">Sin ventas en el periodo</td></tr>}</tbody></table>
           </div>
         </div>
       </>)}
