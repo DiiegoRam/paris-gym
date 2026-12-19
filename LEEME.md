@@ -12,6 +12,7 @@ Sistema web de gestión de clientes (React + Node.js/Express + MySQL).
 - Seguimiento: catálogo de rutinas, asignación, mediciones con cálculo de IMC y gráficas, planes alimenticios
 - Panel del cliente: membresía, rutina, dieta y progreso
 - Mensajes entre entrenador y cliente
+- Productos y ventas (uso interno): inventario con alerta de pocas piezas, punto de venta con descuento automático de stock, ventas del día y reporte de más vendidos
 - Reportes: ingresos (por día, tipo y método de pago), asistencias por día y por hora, impresión a PDF
 
 ## Arranque rápido
@@ -43,4 +44,13 @@ En `backend`: `npm test`
 | GET/POST | /api/seguimiento/rutinas | ADMIN, ENTRENADOR |
 | POST | /api/seguimiento/asignar-rutina, /mediciones, /planes | ADMIN, ENTRENADOR |
 | GET/POST | /api/mensajes, /api/mensajes/contactos | ADMIN, ENTRENADOR, CLIENTE |
-| GET | /api/reportes/resumen, /ingresos, /asistencias | ADMIN |
+| GET | /api/productos?buscar= | ADMIN, RECEPCION |
+| POST / PUT | /api/productos, /api/productos/:id | ADMIN |
+| POST | /api/productos/:id/entrada | ADMIN |
+| PATCH | /api/productos/:id/activo | ADMIN |
+| POST | /api/ventas | ADMIN, RECEPCION |
+| GET | /api/ventas/hoy | ADMIN, RECEPCION |
+| GET | /api/reportes/resumen, /ingresos, /ventas, /asistencias | ADMIN |
+
+### Si ya tienes la base de datos creada
+No vuelvas a ejecutar `paris_gym.sql` (borra todo). Ejecuta solo `database/migracion_ventas.sql`.

@@ -183,3 +183,35 @@ a.enlace small { color: var(--gris); }
   .main { padding: 0; }
   .card, .encabezado-fila { box-shadow: none; break-inside: avoid; }
 }
+
+/* ===== Ventas y productos ===== */
+.tabla-scroll { overflow-x: auto; }
+tr.inactivo td { color: #9aa094; }
+td.acciones { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
+td.acciones button { padding: .4rem .7rem; font-size: .85rem; }
+
+.pos { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; }
+.pos-buscar { width: 100%; margin-bottom: .8rem; }
+.pos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
+.producto { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; text-align: left; padding: .8rem; background: var(--blanco); color: var(--texto); border: 1.5px solid var(--borde); font-weight: 400; }
+.producto:hover:not(:disabled) { border-color: var(--verde); background: var(--verde-claro); }
+.producto small { color: var(--gris); font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; }
+.producto b { font-size: .98rem; }
+.producto span { color: var(--verde-osc); font-weight: 700; }
+.producto em { font-style: normal; font-size: .78rem; color: var(--gris); }
+.producto em.poco { color: #8a5a00; font-weight: 700; }
+.producto em.agotado { color: #9b1c1c; font-weight: 700; }
+
+.carrito ul { list-style: none; margin: 0 0 .5rem; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.carrito li { display: grid; grid-template-columns: 1fr auto auto auto; gap: .5rem; align-items: center; padding-bottom: .5rem; border-bottom: 1px solid #f0f1ee; }
+.carrito-nombre small { display: block; color: var(--gris); }
+.cantidad { display: flex; align-items: center; gap: .4rem; }
+.cantidad span { min-width: 1.4rem; text-align: center; font-weight: 700; }
+.carrito li button { padding: .3rem .6rem; }
+.subtotal { font-weight: 700; min-width: 4.5rem; text-align: right; }
+.total-venta { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.1rem; padding: .6rem 0; }
+.total-venta b { font-size: 1.6rem; }
+.carrito .cobrar { width: 100%; padding: .9rem; font-size: 1.05rem; margin-bottom: .5rem; }
+.carrito > .sec { width: 100%; }
+
+@media (min-width: 900px) { .pos { grid-template-columns: 1.4fr 1fr; } .carrito { position: sticky; top: 1rem; } }
